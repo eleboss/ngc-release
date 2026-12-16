@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00.000 --> 00:05.290
+This movie introduces our method
+for creating a 500-megapixel panorama
+
+00:05.290 --> 00:07.500
+with one telephoto event camera.
+
+00:08.800 --> 00:14.000
+Our Neuromorphic Gigapixel Camera
+uses space–time multiplexing.
+
+00:14.000 --> 00:18.000
+A fast steering mirror scans
+different regions at different times.
+
+00:18.500 --> 00:20.880
+The mirror mimics human saccades,
+
+00:20.880 --> 00:23.330
+moving quickly between sampling points
+
+00:23.330 --> 00:26.000
+and slowing near each to preserve detail.
+
+00:26.500 --> 00:28.780
+As edges sweep across the sensor,
+
+00:28.780 --> 00:31.180
+changes in brightness trigger events.
+
+00:31.180 --> 00:34.500
+We reconstruct grayscale images
+from these events.
+
+00:35.000 --> 00:39.630
+We developed GigaStitch to assemble
+these images into a panorama.
+
+00:39.630 --> 00:43.500
+It first matches features
+where neighboring views overlap.
+
+00:44.000 --> 00:47.909
+We predict the shift between views
+from the measured mirror positions
+
+00:47.909 --> 00:51.742
+and discard alignments
+that disagree with this prediction.
+
+00:52.500 --> 00:56.770
+GigaStitch uses the remaining matches
+to assemble a street panorama
+
+00:56.770 --> 00:59.810
+with over five hundred million pixels.

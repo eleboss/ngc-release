@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00.000 --> 00:03.470
+This movie shows how the proposed
+neuromorphic gigapixel camera
+
+00:03.470 --> 00:06.200
+revisits three regions
+of a street intersection.
+
+00:06.500 --> 00:11.366
+The system converts region boundaries
+on the panorama into mirror commands.
+
+00:12.000 --> 00:15.428
+We order six sampling points,
+two per region,
+
+00:15.428 --> 00:17.249
+to reduce mirror travel.
+
+00:18.500 --> 00:23.754
+Mirror readings let us stitch each pair
+of event images into one frame.
+
+00:26.500 --> 00:29.179
+The mirror visits thirty points a second.
+
+00:29.179 --> 00:34.105
+At six points per lap, each region
+gets five updates a second,
+
+00:34.105 --> 00:36.580
+about two hundred milliseconds apart.
+
+00:38.500 --> 00:42.563
+These repeated visits give us
+three video sequences of traffic,
+
+00:42.563 --> 00:45.373
+all from one telephoto event camera.

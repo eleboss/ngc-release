@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00.000 --> 00:03.470
+This movie shows how the proposed
+neuromorphic gigapixel camera
+
+00:03.470 --> 00:07.250
+uses visual feedback
+to track a drone and pedestrians.
+
+00:07.500 --> 00:10.199
+The target’s position guides the mirror,
+
+00:10.199 --> 00:13.466
+keeping the target within
+the narrow telephoto view.
+
+00:15.500 --> 00:19.703
+We reconstruct grayscale images
+from events in real time,
+
+00:19.703 --> 00:22.395
+then use YOLO to locate the drone.
+
+00:23.500 --> 00:26.826
+The tracker uses the first detection
+as a template
+
+00:26.826 --> 00:30.759
+to update the drone’s bounding box
+in subsequent images.
+
+00:32.000 --> 00:34.895
+As the drone turns,
+we measure the offset
+
+00:34.895 --> 00:37.917
+between the box center
+and the image center.
+
+00:37.917 --> 00:41.538
+The controller steers the mirror
+to reduce that offset.
+
+00:43.500 --> 00:46.591
+The same approach works for pedestrians.
+
+00:46.591 --> 00:49.544
+The tracker uses the selected
+person’s appearance
+
+00:49.544 --> 00:52.504
+to follow them
+as others enter the scene.
+
+00:55.000 --> 00:58.217
+Each mirror adjustment changes the view.
+
+00:58.217 --> 01:01.646
+We measure the pedestrian’s position
+in the new image
+
+01:01.646 --> 01:04.922
+and feed it back to guide
+the next correction.

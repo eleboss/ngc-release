@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121a">
+  <title>Seeing Fast, Wide, and Far | Neuromorphic Gigapixel Camera</title>
+  <meta name="description" content="Explore a 500-megapixel city panorama, compare events with grayscale reconstructions and follow field observations from one mirror-steered telephoto event camera.">
+  <meta property="og:title" content="Seeing Fast, Wide, and Far">
+  <meta property="og:description" content="An interactive look at the Neuromorphic Gigapixel Camera, from mirror steering to wide-field panoramas.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://eleboss.github.io/ngc-release/assets/cover.jpg">
+  <meta property="og:image:alt" content="The NGC project page with a mountain landscape illustrating the way the camera scans.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/alpine.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.98.1-.76.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.08a4.48 4.48 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7a1.45 1.45 0 0 1 2.18-1.25l12 7.3a1.45 1.45 0 0 1 0 2.5l-12 7.3A1.45 1.45 0 0 1 6 19.3Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4v16M16 4v16"/></symbol>
+    <symbol id="aim" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m0 8v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3m0-8V5a2 2 0 0 0-2-2h-3"/><circle cx="12" cy="12" r="4.1"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <a class="skip" href="#panoramas" data-zh="跳至全景图">Skip to panoramas</a>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#overview" aria-label="NGC"><img src="assets/mark.svg" alt="" width="38" height="38">NGC</a>
+      <nav id="navigation" aria-label="Sections">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#panoramas" data-zh="全景">Panoramas</a>
+        <a href="#system" data-zh="相机系统">System</a>
+        <a href="#field" data-zh="实地观察">Field studies</a>
+        <a href="#team" data-zh="研究团队">Team</a>
+      </nav>
+      <div class="tools">
+        <button id="language" type="button" aria-label="切换到中文"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span lang="zh-Hans">中文</span></button>
+        <a class="repo" href="https://github.com/eleboss/ngc-release" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+        <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-aria-zh="导航菜单"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="hero">
+        <div class="scene" aria-hidden="true">
+          <img class="land" src="assets/alpine.webp" width="1672" height="941" fetchpriority="high" alt="">
+        </div>
+        <div class="wrap intro">
+          <p class="eyebrow" data-zh="神经形态十亿像素相机">Neuromorphic Gigapixel Camera</p>
+          <h1 id="title"><span data-zh="看得快，">Seeing Fast,</span><br><span data-zh="看得广，看得远">Wide, and Far</span><span class="accent" data-zh="。">.</span></h1>
+          <p class="lead" data-zh="振镜模仿人眼扫视，让一台固定的长焦事件相机逐点扫过街区，拼出五亿像素的城市全景。">A mirror shifts the gaze of one fixed event camera in quick, eye-like movements. We stitched the views into a 500‑megapixel street panorama.</p>
+          <div class="actions">
+            <a href="#panoramas" class="button primary"><svg class="icon" aria-hidden="true"><use href="#aim"/></svg><span data-zh="探索全景">Explore panoramas</span></a>
+            <button class="button glass" type="button" data-film="overview"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh="观看介绍">Watch overview</span></button>
+          </div>
+        </div>
+        <div class="gaze">
+          <svg id="route" aria-hidden="true"><polyline/><g></g></svg>
+          <button type="button" id="lens" aria-label="Magnifying lens. Drag, use the arrow keys to move, or press Enter to cycle through the scan." data-aria-zh="放大镜，可拖动或用方向键移动，按回车切换注视点。">
+            <span class="lens-image"></span>
+            <span class="reticle"></span>
+          </button>
+        </div>
+        <div class="wrap demo-row">
+          <div class="demo">
+            <button type="button" id="scan" aria-pressed="false">
+              <span class="demo-play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="demo-label" data-zh="扫视示意">Saccade demo</span>
+            </button>
+            <span class="hint" data-zh="拖动放大镜">Drag the lens</span>
+          </div>
+        </div>
+      </div>
+      <dl class="figures wrap">
+        <div>
+          <dt><svg viewBox="0 0 36 36" class="metric-icon" aria-hidden="true"><rect x="6" y="6" width="24" height="24" rx="4"/><path d="M12 2v4m6-4v4m6-4v4M12 30v4m6-4v4m6-4v4M2 12h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4"/><rect x="12" y="12" width="12" height="12" rx="1.5"/></svg><span data-zh="事件传感器像素">Event sensor pixels</span></dt>
+          <dd>1,280 × 720</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 36 36" class="metric-icon" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="m12 18 7 12.6m-4.1-18.1L8 25m13-12.5H6.5M24 18 17 5.2m4 18 7.2-12.7m-13.3 12.7h14.6"/></svg><span data-zh="固定长焦镜头">Fixed telephoto lens</span></dt>
+          <dd>75 <span>mm</span></dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 36 36" class="metric-icon" aria-hidden="true"><path d="M3 6q15 5 30 0v24q-15-5-30 0zM3 24l9-9 8 8 5-5 8 8"/><circle cx="23.5" cy="14" r="2.1"/></svg><span data-zh="海口灰度全景">Grayscale panorama</span></dt>
+          <dd>500.27 <span>MP</span></dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 36 36" class="metric-icon" aria-hidden="true"><path d="M4 18a14 14 0 0 1 25-8l2 3m0-8v8h-8M32 18a14 14 0 0 1-25 8l-2-3m0 8v-8h8"/><path d="M18 10v8l4 3"/></svg><span data-zh="单区域标称回访率">Nominal revisit per region</span></dt>
+          <dd>5 <span>Hz</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="paper block" id="panoramas" aria-labelledby="panorama-heading">
+      <div class="wrap">
+        <div class="heading">
+          <div>
+            <p class="eyebrow" data-zh="广域成像">Wide-field imaging</p>
+            <h2 id="panorama-heading" data-zh="探索全景">Explore the panoramas</h2>
+          </div>
+          <div class="tabs" role="group" aria-label="Select scene" data-aria-zh="选择场景">
+            <button type="button" data-scene="haikou" aria-pressed="true" data-zh="海口街区">Haikou street</button>
+            <button type="button" data-scene="shenzhen" aria-pressed="false" data-zh="深圳校园">Shenzhen campus</button>
+          </div>
+        </div>
+        <p class="instructions" data-zh="点选全景中的标记，再拖动分隔线，对照同一次扫描得到的事件图与灰度重建。">Select a point on the panorama. Drag the divider to compare events with the grayscale reconstruction from the same scan.</p>
+        <div class="explorer">
+          <div class="overview-pane">
+            <div class="map-meta">
+              <div><strong id="scene-mp">500.27 MP</strong><span id="scene-type">Grayscale panorama</span></div>
+              <span class="mono" id="scene-size">21,339 × 23,444</span>
+            </div>
+            <div class="map-space">
+              <div id="map">
+                <img src="assets/haikou.webp" alt="Haikou panorama" width="1149" height="1370" loading="lazy">
+                <div class="pins"></div>
+              </div>
+            </div>
+          </div>
+          <div id="detail">
+            <div class="comparison">
+              <img class="gray" src="assets/haikou-0-gray.webp" alt="Grayscale view of the pharmacy sign" width="860" height="828" loading="lazy">
+              <img class="events" src="assets/haikou-0-event.webp" alt="Event view of the pharmacy sign" width="860" height="828" loading="lazy">
+            </div>
+            <span class="photo-tag left" data-zh="事件图">Events</span>
+            <span class="photo-tag right" data-zh="灰度重建">Grayscale</span>
+            <div class="ridge" aria-hidden="true"><span><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" name="split" aria-label="Event image share" data-aria-zh="事件图占比">
+            <button id="enlarge" type="button" aria-label="Expand comparison" data-aria-zh="放大对照图"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+          <div id="spots" role="group" aria-label="Select close-up" data-aria-zh="选择局部特写"></div>
+        </div>
+        <div class="caption">
+          <p id="spot-caption" aria-live="polite"></p>
+          <div class="legend"><span data-zh="亮度升高">Brightness increase</span><span data-zh="亮度降低">Brightness decrease</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="block" aria-labelledby="system-heading">
+      <div class="wrap system-grid">
+        <div class="device">
+          <div class="hardware">
+            <img src="assets/prototype.webp" width="760" height="1426" loading="lazy" alt="NGC prototype with an event camera above a telephoto lens and a tilting mirror below" data-alt-zh="NGC 原型机，上部为事件相机，中部为长焦镜头，下部为振镜">
+            <button type="button" data-part="camera" aria-pressed="false"><span data-zh="事件相机">Event camera</span></button>
+            <button type="button" data-part="lens" aria-pressed="false"><span data-zh="长焦镜头">Telephoto lens</span></button>
+            <button type="button" data-part="mirror" aria-pressed="true"><span data-zh="快速振镜">Steering mirror</span></button>
+          </div>
+        </div>
+        <div class="system-text">
+          <p class="eyebrow" data-zh="工作原理">Inside NGC</p>
+          <h2 id="system-heading" data-zh="镜头固定，视线移动">A moving gaze with a fixed camera</h2>
+          <p data-zh="长焦镜头能看清远处的细节，但一次能看到的范围很窄。NGC 用振镜改变视线，像人眼扫视一样，依次观察场景的不同区域。">A telephoto lens brings distant details into view but covers a narrow angle. NGC widens its reach by shifting that view from point to point, much as our eyes do during saccades.</p>
+          <div class="parts">
+            <div>
+              <h3><button type="button" data-info="mirror" aria-controls="info-mirror" aria-expanded="true"><span data-zh="快速振镜">Fast-steering mirror</span></button></h3>
+              <p id="info-mirror" data-zh="双轴振镜在采样点之间快速转动，接近每个采样点时放慢速度，保留窗框等细小结构的轮廓。">The two-axis mirror moves quickly between sampling points and slows near each one, preserving the outlines of details such as window frames.</p>
+            </div>
+            <div>
+              <h3><button type="button" data-info="lens" aria-controls="info-lens" aria-expanded="false"><span data-zh="75 毫米长焦镜头">75 mm telephoto lens</span></button></h3>
+              <p id="info-lens" hidden data-zh="振镜把不同方向的光依次反射进同一个镜头。镜头始终保持在原位，整个扫描过程都使用相同的焦距。">The mirror reflects light from successive directions through the same stationary lens. Each region is imaged at the same 75 mm focal length.</p>
+            </div>
+            <div>
+              <h3><button type="button" data-info="camera" aria-controls="info-camera" aria-expanded="false"><span data-zh="事件相机">Event camera</span></button></h3>
+              <p id="info-camera" hidden data-zh="当景物边缘扫过传感器时，Prophesee EVK4 会逐像素记录亮度变化及其时间。相同的事件流既能显示边缘，也能重建灰度图。">As edges cross the sensor, the Prophesee EVK4 records where and when brightness changes. The same stream of events supplies both the edge images and the grayscale reconstructions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap stitch">
+        <h3 data-zh="GigaStitch 如何拼接全景">How GigaStitch joins the views</h3>
+        <p data-zh="GigaStitch 在相邻灰度图中匹配重叠的细节，并用实测镜位核对匹配结果。由此确定的每幅图的位置也用于拼接事件图，让两种全景中的地标一一对应。">GigaStitch matches landmarks in overlapping grayscale views and checks those matches against measured mirror positions. It then uses the same placements for the event images, so landmarks line up across both panoramas.</p>
+      </div>
+      <div class="wrap benchmark">
+        <div>
+          <div class="tabs" role="group" aria-label="Choose measure" data-aria-zh="选择比较指标">
+            <button type="button" data-metric="gray" aria-pressed="true" data-zh="灰度配准">Grayscale alignment</button>
+            <button type="button" data-metric="events" aria-pressed="false" data-zh="事件几何">Event geometry</button>
+          </div>
+          <p id="finding" aria-live="polite"></p>
+        </div>
+        <div class="chart">
+          <div id="measure"></div>
+          <ul id="results" aria-labelledby="measure"></ul>
+          <p id="metric-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper block" id="field" aria-labelledby="field-heading">
+      <div class="wrap">
+        <p class="eyebrow" data-zh="实地观察">Field studies</p>
+        <h2 id="field-heading" data-zh="同一台相机，三种观察方式">Three ways to direct the view</h2>
+        <div class="studies">
+          <article>
+            <button type="button" data-film="macaques" aria-labelledby="wildlife">
+              <img src="assets/macaques.webp" width="1080" height="1440" alt="" loading="lazy">
+              <span class="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><span class="duration">0:57</span>
+            </button>
+            <h3 id="wildlife" data-zh="从猴群看到个体">From troop to individual</h3>
+            <p data-zh="在南湾猴岛，NGC 通常距离猕猴 30 至 50 米。一次扫描记录了两群猕猴相遇时的 11 个位置，每个位置都能对应到一组个体特写。">At Nanwan Monkey Islet, NGC typically stood 30–50 m from the macaques. One scan linked 11 positions across two groups to close-ups of the animals during an encounter.</p>
+          </article>
+          <article>
+            <button type="button" data-film="tracking" aria-labelledby="tracking">
+              <img src="assets/tracking.webp" width="980" height="1307" alt="" loading="lazy">
+              <span class="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><span class="duration">1:06</span>
+            </button>
+            <h3 id="tracking" data-zh="跟随移动目标">Following a moving target</h3>
+            <p data-zh="在校园广场上，NGC 跟随一架宽 157 毫米的无人机飞行。每当无人机偏离画面中心，系统就根据偏移量调整振镜。">Over a campus plaza, NGC followed a 157 mm wide drone in flight. Each time the drone moved off centre, its position in the image guided the next mirror adjustment.</p>
+          </article>
+          <article>
+            <button type="button" data-film="intersection" aria-labelledby="traffic">
+              <img src="assets/intersection.webp" width="980" height="1307" alt="" loading="lazy">
+              <span class="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><span class="duration">0:50</span>
+            </button>
+            <h3 id="traffic" data-zh="回访路口的三个区域">Revisiting an intersection</h3>
+            <p data-zh="振镜以每秒 30 个采样点的速度循环访问六个位置，每两个位置覆盖一个区域。连续五圈中，同一区域相邻两次访问实测相隔 191 至 207 毫秒。">At 30 points per second, the mirror visited six positions in a loop, two per region. Across five laps, visits to the same region were 191–207 ms apart.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="block" aria-labelledby="team-heading">
+      <div class="wrap">
+        <p class="eyebrow" id="team-heading" data-zh="研究团队">Research team</p>
+        <h2 lang="en">Seeing Fast, Wide, and Far <span>with space–time multiplexed neuromorphic sensing</span></h2>
+        <p class="authors" lang="en"><span>Shijie Lin<sup>1,2</sup></span> <span>Guangze Zheng<sup>1</sup></span> <span>Zhenyang Li<sup>1</sup></span> <span>Shuang Guo<sup>3</sup></span> <span>Zongqi He<sup>1</sup></span> <span>Chengfeng Wu<sup>4</sup></span> <span>Shu Liu<sup>4</sup></span> <span>Guillermo Gallego<sup>3</sup></span> <span>Dongdong Wu<sup>4</sup></span> <span>Yifan Peng<sup>1*</sup></span> <span>Jia Pan<sup>1*</sup></span></p>
+        <ol class="institutes">
+          <li data-zh="香港大学">The University of Hong Kong</li>
+          <li data-zh="逐际动力">LimX Dynamics</li>
+          <li data-zh="柏林工业大学">Technische Universität Berlin</li>
+          <li data-zh="中国科学院昆明动物研究所">Kunming Institute of Zoology, Chinese Academy of Sciences</li>
+        </ol>
+        <div class="contacts"><span data-zh="* 通讯作者">* Corresponding authors</span>
+          <a href="mailto:evanpeng@hku.hk"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Yifan Peng</a>
+          <a href="mailto:jpan@cs.hku.hk"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Jia Pan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview" aria-label="NGC"><img src="assets/mark.svg" width="30" height="30" alt="">NGC</a>
+    <p data-zh="研究代码与扫描数据将另行发布。">Research code and scan data will be released separately.</p>
+    <a class="repo" href="https://github.com/eleboss/ngc-release" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  </footer>
+  <dialog id="player" aria-labelledby="video-title">
+    <div class="dialog-top"><h3 id="video-title"></h3><button type="button" class="close" aria-label="Close video" data-aria-zh="关闭视频"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <video controls playsinline preload="none"></video>
+    <a class="video-link" data-zh="直接打开视频">Open video file</a>
+  </dialog>
+  <dialog id="lightbox" aria-labelledby="detail-name">
+    <div class="dialog-top"><h3 id="detail-name"></h3><button type="button" class="close" aria-label="Close comparison" data-aria-zh="关闭对比图"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  </dialog>
+</body>
+</html>

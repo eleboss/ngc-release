@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#ff7037">
+  <path id="blade" d="M2 13A19.32 19.32 0 0 1 15 1.35L21.72 13Z"/>
+  <use href="#blade" transform="rotate(60 20 20)"/>
+  <use href="#blade" transform="rotate(120 20 20)"/>
+  <use href="#blade" transform="rotate(180 20 20)"/>
+  <use href="#blade" transform="rotate(240 20 20)"/>
+  <use href="#blade" transform="rotate(300 20 20)"/>
+</svg>
