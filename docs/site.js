@@ -189,6 +189,29 @@ let scene = "haikou", spot = 0;
 const map = $("#map"), spots = $("#spots");
 const detail = $("#detail"), lightbox = $("#lightbox");
 const split = $('input[name="split"]');
+// Keep the previous selection covered until both images belong to the new location.
+function watchImages(container) {
+  const images = [...container.querySelectorAll("img")];
+  const sync = () => {
+    const failed = images.some(img => img.complete && !img.naturalWidth);
+    const pending = images.some(img => !img.complete);
+    container.classList.toggle("failed",failed);
+    container.setAttribute("aria-busy",String(!failed && pending));
+  };
+  images.forEach(img => {
+    img.addEventListener("load",sync);
+    img.addEventListener("error",sync);
+  });
+  container.querySelector(".load-status button").addEventListener("click", () => {
+    for (const img of images) {
+      if (img.complete && !img.naturalWidth) img.src = img.src;
+    }
+    sync();
+  });
+  return sync;
+}
+const syncComparison = watchImages(detail);
+const syncOverview = watchImages($(".map-space"));
 function matchSplit() {
   const v = Number(split.value);
   detail.style.setProperty("--split", v+"%");
@@ -203,9 +226,11 @@ function selectSpot(index) {
   const stem = "assets/"+scene+"-"+spot;
   for (const side of ["gray","event"]) {
     const view = $(side === "gray" ? ".gray" : ".events");
-    view.src = stem+"-"+side+".webp";
+    const path = stem+"-"+side+".webp";
+    if (view.getAttribute("src") !== path) view.src = path;
     view.alt = local(item.name) + " · " + local(side === "gray" ? ["Grayscale","灰度重建"] : ["Events","事件图"]);
   }
+  syncComparison();
   $("#spot-caption").textContent = local(item.caption);
   $("#detail-name").textContent = local(scenes[scene].name)+" · "+local(item.name);
   all("[data-spot]").forEach(btn => btn.setAttribute("aria-pressed", String(+btn.dataset.spot === spot)));
@@ -218,7 +243,9 @@ function updateScene(key, index=0) {
   $("#scene-type").textContent = local(data.type);
   $("#scene-size").textContent = data.size;
   const overview = $("#map img");
-  overview.src = "assets/"+key+".webp";
+  const path = "assets/"+key+".webp";
+  if (overview.getAttribute("src") !== path) overview.src = path;
+  syncOverview();
   overview.alt = local(data.name)+" · "+local(data.type);
   overview.style.aspectRatio = data.ratio;
   map.style.setProperty("--ratio",data.ratio);
@@ -318,6 +345,7 @@ const player = $("#player"), video = $("#player video");
 function showFilm(btn) {
   stopScan();
   player.classList.remove("failed");
+  player.classList.add("loading");
   const stem = "films/"+btn.dataset.film;
   $("#video-title").textContent = btn.dataset.film === "overview"
     ? local(["How NGC builds a panorama","NGC 如何生成全景"])
@@ -339,6 +367,7 @@ function showFilm(btn) {
   });
 }
 all("[data-film]").forEach(btn => btn.addEventListener("click", () => showFilm(btn)));
+video.addEventListener("loadeddata",() => player.classList.remove("loading"));
 video.addEventListener("error",() => player.classList.add("failed"));
 player.addEventListener("close", () => {
   video.pause();

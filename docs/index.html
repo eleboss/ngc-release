@@ -14,8 +14,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/alpine.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?rev=2">
+  <script src="site.js?rev=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,6 +125,10 @@
                 <img src="assets/haikou.webp" alt="Haikou panorama" width="1149" height="1370" loading="lazy">
                 <div class="pins"></div>
               </div>
+              <div class="load-status" role="status">
+                <span data-zh="正在加载全景">Loading panorama</span>
+                <button type="button" data-zh="重新加载全景">Retry panorama</button>
+              </div>
             </div>
           </div>
           <div id="detail">
@@ -137,6 +141,10 @@
             <div class="ridge" aria-hidden="true"><span><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
             <input type="range" min="0" max="100" value="50" name="split" aria-label="Event image share" data-aria-zh="事件图占比">
             <button id="enlarge" type="button" aria-label="Expand comparison" data-aria-zh="放大对照图"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <div class="load-status" role="status">
+              <span data-zh="正在加载两幅特写">Loading both views</span>
+              <button type="button" data-zh="重新加载特写">Retry close-up</button>
+            </div>
           </div>
           <div id="spots" role="group" aria-label="Select close-up" data-aria-zh="选择局部特写"></div>
         </div>
@@ -256,6 +264,7 @@
   <dialog id="player" aria-labelledby="video-title">
     <div class="dialog-top"><h3 id="video-title"></h3><button type="button" class="close" aria-label="Close video" data-aria-zh="关闭视频"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
     <video controls playsinline preload="none"></video>
+    <div id="video-wait" role="status" data-zh="正在加载视频">Loading film</div>
     <a class="video-link" data-zh="直接打开视频">Open video file</a>
   </dialog>
   <dialog id="lightbox" aria-labelledby="detail-name">

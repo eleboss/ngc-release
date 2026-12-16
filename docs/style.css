@@ -312,6 +312,16 @@ dialog::backdrop { background: #030a11da; backdrop-filter: blur(6px) }
 #lightbox { width: min(92vw, 88dvh, 54rem) }
 #lightbox #detail { aspect-ratio: 860/828 }
 #lightbox #enlarge { display: none }
+.load-status, .load-status button, .failed .load-status span, #video-wait { display: none }
+.load-status { position: absolute; inset: 0; place-items: center; color: #596674; background: #f0f3f5; font-size: .94rem }
+.failed .load-status button { display: block; border: 1px solid #9ba9b5; border-radius: 2rem; padding: .7rem 1.3rem; color: var(--ink) }
+[aria-busy=true] > .load-status, .failed > .load-status { display: grid }
+.load-status span::before, #video-wait::before {
+  content: ""; display: block; margin: 0 auto .8rem; width: 1.6rem; height: 1.6rem;
+  border: 3px solid #8899aa55; border-top-color: var(--accent); border-radius: 50%; animation: load 1s linear infinite;
+}
+#player.loading:not(.failed) #video-wait { display: block; position: absolute; top: 49%; width: 100%; color: white; text-align: center; font-size: .95rem; pointer-events: none }
+@keyframes load { to { transform: rotate(360deg) } }
 :lang(zh-Hans) h2:not([lang]) { letter-spacing: -.035em; line-height: 1.24 }
 :lang(zh-Hans) .block p:not(.eyebrow,.authors) { line-height: 1.85 }
 @media (min-width: 951px) {
@@ -489,5 +499,5 @@ dialog::backdrop { background: #030a11da; backdrop-filter: blur(6px) }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  *, *::after, *::before { transition: none !important }
+  *, *::after, *::before { transition: none !important; animation: none !important }
 }
